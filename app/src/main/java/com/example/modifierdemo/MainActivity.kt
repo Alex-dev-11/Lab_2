@@ -18,6 +18,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,4 +70,13 @@ fun DefaultPreview() {
     ModifierDemoTheme {
         DemoScreen()
     }
+}
+
+@Composable
+fun CustomImage(image: Int, modifier: Modifier = Modifier) { // Важно помнить, что параметр модификатора должен быть необязательным, чтобы функцию можно было вызвать без него. Это означает, что нам нужно указать пустой экземпляр Modifier в качестве параметра по умолчанию
+    Image(
+        painter = painterResource(image),
+        contentDescription = null,
+        modifier
+    )
 }
